@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141416">
+<meta name="description" content="Dotveil — text veiled in colour. A pseudoisochromatic hidden-text plate generator.">
+<title>Dotveil — Text veiled in colour</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="ui">
+    <div class="brand">
+      <h1>Dotveil</h1>
+      <p class="tag">Text veiled in colour</p>
+    </div>
+    <button id="bAbout" type="button" class="hlp" data-k="about" aria-label="About Dotveil"><span>?</span></button>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="plates">
+      <figure>
+        <canvas id="n" width="640" height="480" aria-label="Plate as seen with normal colour vision"></canvas>
+        <figcaption class="ui">Normal vision</figcaption>
+      </figure>
+      <figure class="ui">
+        <canvas id="s" width="640" height="480" aria-label="Plate as seen with simulated deuteranomaly"></canvas>
+        <figcaption id="simCap">Simulated deuteranomaly</figcaption>
+      </figure>
+    </div>
+    <div class="bar ui">
+      <button id="bReveal" type="button">Reveal text</button>
+      <button id="bRoll" type="button">New dots</button>
+      <button id="bPin" type="button" class="pinbtn">Pin preview</button>
+    </div>
+    <div class="stats ui">
+      <div>
+        <span class="k">Normal vision</span>
+        <span class="v" id="vN">-</span>
+        <span class="sws"><i class="sw" id="n1"></i><i class="sw" id="n2"></i></span>
+        <span class="w" id="wN"></span>
+      </div>
+      <div>
+        <span class="k">Simulated</span>
+        <span class="v" id="vS">-</span>
+        <span class="sws"><i class="sw" id="s1"></i><i class="sw" id="s2"></i></span>
+        <span class="w" id="wS"></span>
+      </div>
+    </div>
+    <p class="note ui">The simulation is a model so it may be inaccurate.</p>
+  </main>
+
+  <div class="panel ui">
+    <section>
+      <h2>Message</h2>
+      <textarea id="text" rows="2" maxlength="80" spellcheck="false" placeholder="Type a message"></textarea>
+      <label class="field">Letters
+        <select id="font">
+          <option value="sans">Heavy sans</option>
+          <option value="round">Rounded</option>
+          <option value="slab">Slab serif</option>
+        </select>
+      </label>
+      <div id="cLet"></div>
+    </section>
+
+    <section>
+      <h2>Presets</h2>
+      <select id="pSel" aria-label="Presets"></select>
+      <div class="btns">
+        <button id="pSave" type="button">Save</button>
+        <button id="pDef" type="button">Make default</button>
+        <button id="pDel" type="button">Delete</button>
+      </div>
+      <div class="btns">
+        <button id="pExp" type="button">Export</button>
+        <button id="pImp" type="button">Import</button>
+        <button id="bReset" type="button">Reset settings</button>
+      </div>
+      <input id="pFile" type="file" accept="application/json,.json" hidden>
+    </section>
+
+    <section>
+      <h2>Colours</h2>
+      <div class="btns first"><button id="bTune" type="button" class="pri">Suggest colours</button></div>
+      <div id="cCol"></div>
+    </section>
+
+    <section>
+      <h2>Brightness range</h2>
+      <div id="cBri"></div>
+    </section>
+
+    <section>
+      <h2>Dots</h2>
+      <div id="cDot"></div>
+      <div class="btns"><button id="bAuto" type="button">Auto-size dots</button></div>
+      <p class="note" id="fit"></p>
+    </section>
+
+    <section>
+      <h2>Simulation</h2>
+      <label class="field first">Type
+        <select id="cvd">
+          <option value="deutan">Deuteranomaly (green-weak)</option>
+          <option value="protan">Protanomaly (red-weak)</option>
+          <option value="tritan">Tritanomaly (blue-yellow)</option>
+          <option value="achrom">Achromatopsia (monochrome)</option>
+        </select>
+      </label>
+      <div id="cSim"></div>
+    </section>
+
+    <section>
+      <h2>Share</h2>
+      <div class="btns first">
+        <button id="bPng" type="button">Download PNG</button>
+        <button id="bShare" type="button" hidden>Share image</button>
+        <button id="bLink" type="button">Copy viewer link</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="din">
+    <h3 id="dt"></h3>
+    <div id="dp" class="dbody"></div>
+    <input id="di" class="t" type="text" maxlength="400" hidden>
+    <div class="dbtn">
+      <button id="dcancel" type="button" hidden>Cancel</button>
+      <button id="dok" type="button" class="pri">OK</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
