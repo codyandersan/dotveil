@@ -2,7 +2,8 @@
 
 ### Text veiled in colour.
 
->Live at [dotveil.prakhartri.me](dotveil.prakhartri.me)
+>Live at [dotveil.prakhartri.me](https://dotveil.prakhartri.me)
+
 
 Dotveil turns a message into a field of coloured dots. It's a pseudoisochromatic plate like the Ishihara test, except you pick the text. People with typical colour vision can read it, but some people with colour blindness just see random dots.
 
