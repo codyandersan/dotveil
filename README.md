@@ -1,12 +1,12 @@
-# Dotveil
+people# Dotveil
 
 ### Text veiled in colour.
 
-Dotveil turns a message into a field of coloured dots. It's a pseudoisochromatic plate, like the Ishihara test, except you pick the text. People with typical colour vision can read it. Some people with colour blindness just see random dots.
+Dotveil turns a message into a field of coloured dots. It's a pseudoisochromatic plate like the Ishihara test, except you pick the text. People with typical colour vision can read it, but some people with colour blindness just see random dots.
 
 ## Why this exists
 
-Ever since I found out I have mild deuteranomaly, and I can't stop thinking about the fact that there are things in front of me that I can't see. So I made a tool that hides text from me but shows it properly to other people.
+Ever since I found out I have mild deuteranomaly, and I can't stop thinking about the fact that there are things in front of me that I can't see! So I made a tool that hides text from me but shows it properly to other people.
 
 It's a novelty project. The idea is to write a message I can't read but my friends can.
 
@@ -46,4 +46,5 @@ Connect the repo in the Cloudflare dashboard.
 - Fonts (Archivo Black, Nunito, Bitter) are SIL OFL. Licences are in `public/fonts/`.
 - The "clear / faint / hidden" thresholds are my own rough guesses and still need proper testing.
 
->AI assisted
+
+>AI assisted development
