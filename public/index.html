@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#141416">
 <meta name="description" content="Dotveil — text veiled in colour. A pseudoisochromatic hidden-text plate generator.">
 <title>Dotveil — Text veiled in colour</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<script type="module" src="js/app.js"></script>
 </head>
 <body>
 <div class="app">
@@ -24,40 +24,45 @@
   <main class="stage" id="stage">
     <div class="plates">
       <figure>
-        <canvas id="n" width="640" height="480" aria-label="Plate as seen with normal colour vision"></canvas>
+        <canvas id="n" width="640" height="480" role="img" aria-label="Hidden-text colour dot plate as seen with typical colour vision"></canvas>
         <figcaption class="ui">Normal vision</figcaption>
       </figure>
       <figure class="ui">
-        <canvas id="s" width="640" height="480" aria-label="Plate as seen with simulated deuteranomaly"></canvas>
-        <figcaption id="simCap">Simulated deuteranomaly</figcaption>
+        <canvas id="s" width="640" height="480" role="img" aria-label="Plate as seen with simulated deuteranopia"></canvas>
+        <figcaption id="simCap">Simulated deuteranopia</figcaption>
       </figure>
     </div>
+    <p id="vText" class="sr-only" aria-live="polite"></p>
+    <div class="vbar" role="toolbar" aria-label="Viewer controls">
+      <button id="vReveal" type="button" aria-pressed="false">Reveal text</button>
+      <button id="vEdit" type="button">Open in editor</button>
+    </div>
     <div class="bar ui">
-      <button id="bReveal" type="button">Reveal text</button>
+      <button id="bReveal" type="button" aria-pressed="false">Reveal text</button>
       <button id="bRoll" type="button">New dots</button>
-      <button id="bPin" type="button" class="pinbtn">Pin preview</button>
+      <button id="bPin" type="button" class="pinbtn" aria-pressed="false">Pin preview</button>
     </div>
     <div class="stats ui">
       <div>
-        <span class="k">Normal vision</span>
+        <span class="k">Normal contrast (d′)</span>
         <span class="v" id="vN">-</span>
-        <span class="sws"><i class="sw" id="n1"></i><i class="sw" id="n2"></i></span>
+        <span class="sws" aria-hidden="true"><i class="sw" id="n1"></i><i class="sw" id="n2"></i></span>
         <span class="w" id="wN"></span>
       </div>
       <div>
-        <span class="k">Simulated</span>
+        <span class="k">Simulated contrast (d′)</span>
         <span class="v" id="vS">-</span>
-        <span class="sws"><i class="sw" id="s1"></i><i class="sw" id="s2"></i></span>
+        <span class="sws" aria-hidden="true"><i class="sw" id="s1"></i><i class="sw" id="s2"></i></span>
         <span class="w" id="wS"></span>
       </div>
     </div>
-    <p class="note ui">The simulation is a model so it may be inaccurate.</p>
+    <p class="note ui">The simulation is an estimate. Screen gamut, brightness, night-shift filters and ambient light all affect readability — check on another device.</p>
   </main>
 
   <div class="panel ui">
     <section>
-      <h2>Message</h2>
-      <textarea id="text" rows="2" maxlength="80" spellcheck="false" placeholder="Type a message"></textarea>
+      <h2><label for="text">Message</label></h2>
+      <textarea id="text" rows="2" maxlength="160" spellcheck="false" placeholder="Type a message"></textarea>
       <label class="field">Letters
         <select id="font">
           <option value="sans">Heavy sans</option>
@@ -87,6 +92,7 @@
     <section>
       <h2>Colours</h2>
       <div class="btns first"><button id="bTune" type="button" class="pri">Suggest colours</button></div>
+      <label id="rgWrap" class="chk"><input id="optRG" type="checkbox"> Hide for both red-green types (deutan + protan)</label>
       <div id="cCol"></div>
     </section>
 
@@ -99,17 +105,17 @@
       <h2>Dots</h2>
       <div id="cDot"></div>
       <div class="btns"><button id="bAuto" type="button">Auto-size dots</button></div>
-      <p class="note" id="fit"></p>
+      <p class="note" id="fit" aria-live="polite"></p>
     </section>
 
     <section>
       <h2>Simulation</h2>
       <label class="field first">Type
         <select id="cvd">
-          <option value="deutan">Deuteranomaly (green-weak)</option>
-          <option value="protan">Protanomaly (red-weak)</option>
-          <option value="tritan">Tritanomaly (blue-yellow)</option>
-          <option value="achrom">Achromatopsia (monochrome)</option>
+          <option value="deutan">Deuteranomaly / deuteranopia (green-weak)</option>
+          <option value="protan">Protanomaly / protanopia (red-weak)</option>
+          <option value="tritan">Tritanomaly / tritanopia (blue-yellow)</option>
+          <option value="achrom">Monochrome (luminance design check)</option>
         </select>
       </label>
       <div id="cSim"></div>
@@ -117,7 +123,14 @@
 
     <section>
       <h2>Share</h2>
-      <div class="btns first">
+      <label class="field first">PNG size
+        <select id="pngScale">
+          <option value="1">1× (640×480)</option>
+          <option value="2" selected>2× (1280×960)</option>
+          <option value="3">3× (1920×1440)</option>
+        </select>
+      </label>
+      <div class="btns">
         <button id="bPng" type="button">Download PNG</button>
         <button id="bShare" type="button" hidden>Share image</button>
         <button id="bLink" type="button">Copy viewer link</button>
@@ -126,7 +139,7 @@
   </div>
 </div>
 
-<dialog id="dlg" aria-labelledby="dt">
+<dialog id="dlg" aria-labelledby="dt" aria-describedby="dp">
   <div class="din">
     <h3 id="dt"></h3>
     <div id="dp" class="dbody"></div>
